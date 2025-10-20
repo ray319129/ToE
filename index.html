@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>週期表學習遊戲</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="game-modes">
+            <button id="reorderMode">重新排序模式</button>
+            <button id="positionMode">位置記憶模式</button>
+            <button id="autoPlay" class="debug-button">自動排序</button>
+            <button id="showAnswer" class="debug-button hidden">顯示答案</button>
+            <button id="resetGame" class="reset-button">重新開始</button>
+            <div class="hint-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="hintToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label">提示模式</span>
+            </div>
+            <div class="zoom-control">
+                <label for="zoomRange">縮放：</label>
+                <input type="range" id="zoomRange" min="50" max="150" value="100" step="5">
+                <span id="zoomValue">100%</span>
+            </div>
+        </div>
+        
+        <div id="score">分數：0</div>
+        
+        <div id="reorderGame" class="game-container">
+            <div class="game-layout">
+                <div id="periodicTable" class="periodic-table"></div>
+                <div id="currentElement" class="current-element"></div>
+            </div>
+        </div>
+        
+        <div id="positionGame" class="game-container hidden">
+            <div id="questionElement"></div>
+            <div id="options" class="options-container"></div>
+        </div>
+        
+        <!-- 添加提示框 -->
+        <div id="notification" class="notification hidden">
+            <div class="notification-content">
+                <span id="notification-text"></span>
+                <div class="notification-score"></div>
+            </div>
+        </div>
+        
+        <div id="completionDialog" class="completion-dialog hidden">
+            <h2>恭喜完成！</h2>
+            <p>你已成功完成所有元素的排列！</p>
+            <div class="buttons">
+                <button class="restart-button" onclick="resetGame()">重新開始</button>
+            </div>
+        </div>
+        <div id="overlay" class="overlay hidden"></div>
+    </div>
+    <script src="elements.js"></script>
+    <script src="game.js"></script>
+</body>
+</html> 
